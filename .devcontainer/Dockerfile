@@ -41,7 +41,7 @@ RUN tinyml_executorch/bin/pip install --upgrade pip
 RUN tinyml_executorch/bin/pip install ipykernel && tinyml_executorch/bin/python -m ipykernel install --user --name=tinyml_executorch --display-name "Python (tinyml_executorch)"
 RUN echo "source /tinyml/tinyml_executorch/bin/activate" >> /home/vscode/.bashrc
 
-RUN git clone -b release/1.1 https://github.com/pytorch/executorch.git --depth=1
+RUN git clone -b release/1.2 https://github.com/pytorch/executorch.git --depth=1
 
 WORKDIR /tinyml/executorch
 
@@ -59,4 +59,4 @@ WORKDIR /tinyml/tflite-micro
 RUN ./setup_pico.sh
 ENV TFLITE_MICRO_PATH=/tinyml/tflite-micro
 
-RUN /bin/bash -c "source /tinyml/tinyml_executorch/bin/activate && pip install tflite-micro"
+RUN /bin/bash -c "source /tinyml/tinyml_executorch/bin/activate && pip install tensorflow tflite-micro"
