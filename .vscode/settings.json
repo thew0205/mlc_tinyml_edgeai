@@ -1,0 +1,4 @@
+{
+    "cmake.sourceDirectory": "/workspaces/pico-sdk-blink/blink_wokwi",
+    "debugpy.debugJustMyCode": false
+}
