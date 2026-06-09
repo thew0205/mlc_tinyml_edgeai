@@ -36,19 +36,22 @@ RUN cd picotool/build && cp picotool /usr/local/bin/
 USER vscode
 
 WORKDIR /tinyml
-RUN python3.12 -m venv tinyml_executorch
-RUN tinyml_executorch/bin/pip install --upgrade pip
-RUN tinyml_executorch/bin/pip install ipykernel && tinyml_executorch/bin/python -m ipykernel install --user --name=tinyml_executorch --display-name "Python (tinyml_executorch)"
-RUN echo "source /tinyml/tinyml_executorch/bin/activate" >> /home/vscode/.bashrc
+RUN python3.12 -m venv mlc_tml_eai
+RUN mlc_tml_eai/bin/pip install --upgrade pip
+RUN mlc_tml_eai/bin/pip install ipykernel && mlc_tml_eai/bin/python -m ipykernel install --user --name=mlc_tml_eai --display-name "Python (mlc_tml_eai)"
+RUN echo "source /tinyml/mlc_tml_eai/bin/activate" >> /home/vscode/.bashrc
 
-RUN git clone -b release/1.2 https://github.com/pytorch/executorch.git --depth=1
+RUN git clone -b v1.2.0 https://github.com/pytorch/executorch.git --depth=1
 
 WORKDIR /tinyml/executorch
 
 # We use bash to run the script, and we "activate" the venv in the same line
-RUN /bin/bash -c "source /tinyml/tinyml_executorch/bin/activate && ./install_executorch.sh"
+RUN /bin/bash -c "source /tinyml/mlc_tml_eai/bin/activate && ./install_executorch.sh"
 
-RUN /bin/bash -c "source /tinyml/tinyml_executorch/bin/activate && pip install matplotlib"
+# RUN /bin/bash -c "source /tinyml/mlc_tml_eai/bin/activate &&  examples/arm/setup.sh --i-agree-to-the-contained-eula"
+
+
+RUN /bin/bash -c "source /tinyml/mlc_tml_eai/bin/activate && pip install matplotlib"
 ENV EXECUTORCH_ROOT=/tinyml/executorch/
 
 WORKDIR /tinyml 
@@ -59,4 +62,7 @@ WORKDIR /tinyml/tflite-micro
 RUN ./setup_pico.sh
 ENV TFLITE_MICRO_PATH=/tinyml/tflite-micro
 
-RUN /bin/bash -c "source /tinyml/tinyml_executorch/bin/activate && pip install tensorflow tflite-micro"
+RUN /bin/bash -c "source /tinyml/mlc_tml_eai/bin/activate && pip install tensorflow tflite-micro"
+
+WORKDIR /tinyml/executorch
+# RUN /bin/bash -c "source /tinyml/mlc_tml_eai/bin/activate &&  examples/arm/setup.sh --i-agree-to-the-contained-eula"
